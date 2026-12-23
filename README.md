@@ -8,7 +8,7 @@ Make a developer token in Settings on the cluster, then give the provider the cl
 terraform {
   required_providers {
     innos = {
-      source = "innatical/innos"
+      source = "innatical.cloud/terraform/innos"
     }
   }
 }
@@ -17,6 +17,8 @@ provider "innos" {
   server = "https://homelab.innatical.cloud"
 }
 ```
+
+Terraform downloads it through innatical.cloud, which serves the signed builds from this repo's GitHub releases.
 
 `examples/main.tf` shows everything together.
 
@@ -36,7 +38,7 @@ provider "innos" {
 
 ## Developing
 
-`go test ./...` runs the provider against a fake cluster with the real Terraform binary. To try a local build, run `go build` and point Terraform at it with a `dev_overrides` block for `registry.terraform.io/innatical/innos` in your CLI config.
+`go test ./...` runs the provider against a fake cluster with the real Terraform binary. To try a local build, run `go build` and point Terraform at it with a `dev_overrides` block for `innatical.cloud/terraform/innos` in your CLI config.
 
 ## Releasing
 

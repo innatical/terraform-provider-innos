@@ -1,7 +1,7 @@
 terraform {
   required_providers {
     innos = {
-      source = "innatical/innos"
+      source = "innatical.cloud/terraform/innos"
     }
   }
 }
